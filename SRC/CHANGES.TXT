@@ -1,0 +1,278 @@
+Changes to doomgeneric for the transputer (INMOS D7214)
+=======================================================
+
+Automatically in all files:
+  - // comments converted to /* */ (C89)
+  - file names shortened to 8.3, see RENAME.TXT
+  - unavailable system headers removed, see RENAME.TXT
+  - F_FINALE.C: 1 trailing comma(s) removed from enum lists
+  - MEMIO.C: 1 trailing comma(s) removed from enum lists
+  - M_CONFIG.C: 1 trailing comma(s) removed from enum lists
+  - D_EVENT.H: 2 trailing comma(s) removed from enum lists
+  - DOOMDEF.H: 1 trailing comma(s) removed from enum lists
+  - I_SOUND.H: 1 trailing comma(s) removed from enum lists
+  - MEMIO.H: 1 trailing comma(s) removed from enum lists
+  - NET_DEFS.H: 2 trailing comma(s) removed from enum lists
+  - WI_STUFF.H: 1 trailing comma(s) removed from enum lists
+
+Targeted changes (details in edits.py):
+  - D_MAIN.C: V13: -nowipe switches off the melt transition (profile: 4-8 % on level change)
+  - D_MAIN.C: V13: -nowipe
+  - G_GAME.C: V22: load savegame with a 4 KB buffer (setvbuf)
+  - G_GAME.C: V22: save savegame with a 4 KB buffer (setvbuf)
+  - G_GAME.C: V22: buffer for the savegame file
+  - I_SYSTEM.C: zone size in KiB instead of MiB, adapted to 2 MiB card memory
+  - I_SYSTEM.C: search the zone in 64 KiB steps and leave a reserve for malloc
+  - I_SYSTEM.C: comment adapted to KiB (-mb now expects KiB)
+  - M_CONFIG.C: V22: savegames in the current directory instead of ./.savegame/ (invalid DOS name, no mkdir)
+  - M_FIXED.C: system headers in angle brackets; INT_MIN/INT_MAX from limits.h
+  - M_FIXED.C: FixedMul without int64_t (the T414 compiler has no 64-bit type)
+  - M_FIXED.C: FixedDiv without int64_t; the check before it guarantees that the result fits in 32 bits
+  - M_FIXED.C: V10: FixedMul with the hardware instruction lmul (profiler: 9 % of computing time)
+  - M_FIXED.C: V10: FixedDiv with the hardware instruction ldiv (profiler: 4 % + R_InitTextureMapping)
+  - M_FIXED.C: V11: FixedDiv - ldiv overflow at a=INT_MIN excluded
+  - M_FIXED.C: V20: end of FixedMul with lshr instead of two shift instructions (profile V19: FixedMul 5 %)
+  - M_MENU.C: V2: INMOS error 'cast between function pointer and non-function object' - parameter as function pointer instead of void *
+  - M_MENU.C: V2: ditto, definition of M_StartMessage
+  - M_MISC.C: V22: M_TempFile in the current directory instead of /tmp
+  - P_SAVEG.C: V2: read function pointers from the savegame without a cast (INMOS error)
+  - P_SAVEG.C: V2: write function pointers to the savegame without a cast (INMOS error)
+  - P_SETUP.C: C89 does not allow non-constant initialisers for arrays
+  - P_SETUP.C: V4: sectors byte by byte
+  - P_SETUP.C: V4: ditto, count
+  - P_SETUP.C: V4: ditto, stride
+  - P_SETUP.C: V4: ditto, fields by WAD offsets
+  - P_SETUP.C: V4: things byte by byte
+  - P_SETUP.C: V4: ditto, count
+  - P_SETUP.C: V4: ditto, stride
+  - P_SETUP.C: V4: ditto, type
+  - P_SETUP.C: V4: ditto, fields
+  - P_SETUP.C: V4: linedefs byte by byte
+  - P_SETUP.C: V4: ditto, count
+  - P_SETUP.C: V4: ditto, stride
+  - P_SETUP.C: V4: ditto, fields
+  - P_SETUP.C: V4: ditto, sidenum (INMOS placed the field at offset 12 instead of 10)
+  - P_SETUP.C: V4: sidedefs byte by byte
+  - P_SETUP.C: V4: ditto, count
+  - P_SETUP.C: V4: ditto, stride
+  - P_SETUP.C: V4: ditto, fields
+  - R_DATA.C: V4: textures byte by byte (cause of 'Missing patch in texture')
+  - R_DATA.C: V4: ditto, patch entries
+  - R_DATA.C: V4: ditto
+  - R_DATA.C: V4: ditto, patchcount
+  - R_DATA.C: V4: ditto, header (INMOS placed patches[] at offset 24 instead of 22)
+  - R_DATA.C: V4: ditto, stride 10 instead of 12
+  - R_DATA.C: V4: ditto, fields
+  - R_DRAW.C: V9: R_DrawColumn without shift instruction (profiler: 7 % of computing time)
+  - R_DRAW.C: V9: R_DrawColumnLow likewise
+  - R_DRAW.C: V9: R_DrawSpan without long shift instructions (profiler: 6 % of computing time)
+  - R_DRAW.C: V9: R_DrawSpanLow likewise
+  - R_DRAW.C: V13: R_DrawColumn unrolled 4 times
+  - R_DRAW.C: V13: R_DrawSpan unrolled 4 times, unsigned shift
+  - R_DRAW.C: V15: R_VideoErase reports rows (clearing the message line, border)
+  - R_DRAW.C: V17: DRAWINT.H
+  - R_DRAW.C: V17: R_DrawColumn -> DI_Column
+  - R_DRAW.C: V17: R_DrawSpan -> DI_Span
+  - R_DRAW.C: V19: R_DrawColumnLow -> di_collow
+  - R_DRAW.C: V19: R_DrawSpanLow -> di_spanlow
+  - R_MAIN.C: V13: profiler pauses on view size change (R_InitTextureMapping distorted the measurement)
+  - R_MAIN.C: V13
+  - R_MAIN.C: V19
+  - R_MAIN.C: V19: R_ExecuteSetViewSize calls DI_Mode (swap the low/high detail loops)
+  - R_PLANE.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_PLANE.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_PLANE.C: V21: -nofloor helper functions (R_FlatColor)
+  - R_PLANE.C: V21: R_MapPlane with -nofloor: memset instead of texture (4 FixedMul fewer per row segment)
+  - R_PLANE.C: V21: R_DrawPlanes with -nofloor: flat colour instead of texture
+  - R_PLANE.C: V21: release the lump only if it was loaded
+  - R_SEGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_SEGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_SEGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_THINGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_THINGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_THINGS.C: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - ST_LIB.C: V15: redraw status numbers only when they change (profile V14: V_DrawPatch 6.2 %)
+  - ST_STUFF.C: V15: number widgets with their own refresh (nref)
+  - ST_STUFF.C: V15: number widgets with their own refresh (nref)
+  - ST_STUFF.C: V15: number widgets with their own refresh (nref)
+  - ST_STUFF.C: V15: menu protection for the status numbers
+  - V_VIDEO.C: V10: V_MarkRect reports changed rows to DG_TRANS (block compare only there)
+  - DOOMGEN.C: save memory: 640x400x4 bytes do not fit sensibly into 2 MB
+  - DOOMGEN.C: malloc prototype
+  - DOOMGEN.C: V3: graphics mode only when graphics start, start-up messages stay readable
+  - DOOMDATA.H: V4: macro WAD16 and record sizes for byte-wise reading
+  - DOOMGEN.H: V2: prototype with (void) instead of () - warning 'Deprecated declaration'
+  - DOOMGEN.H: V2: ditto
+  - DOOMGEN.H: V2: ditto
+  - DOOMGEN.H: V2: ditto
+  - DOOMTYPE.H: strcasecmp/strdup/snprintf are missing from the INMOS library -> COMPAT.H/COMPAT.C
+  - DOOMTYPE.H: enum value 0xFFFFFFFF does not fit into int (C89); 'undef' is not used anywhere
+  - DOOMTYPE.H: paths are opened by iserver under DOS -> backslash and ';'
+  - I_SWAP.H: V2: byte order stated explicitly (warnings 'Undefined macro __BYTE_ORDER__')
+  - R_DEFS.H: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_PLANE.H: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_PLANE.H: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_THINGS.H: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+  - R_THINGS.H: V12: clip arrays int instead of short (the T414 reads short via move+xword, very expensive; profile: R_RenderSegLoop 9.5 %)
+
+Compiler options:
+  - V5: icc with /fs (arithmetic right shift, see MKDOOM.BAT).
+    Without /fs the INMOS compiler shifts in zeros on >> (manual 6.7);
+    Doom needs sign-preserving shifts (bug: floor invisible).
+
+Version 6 (2026-11-24), only DG_TRANS.C/.H and I_VIDEO.C:
+  - -lowres: low detail mode (like F5); the 3D view is transferred at
+    half width, DOOMHOST doubles the pixels (command DGC_MODE).
+  - -ttimer: timing of computing/link/packing/waiting with the
+    transputer timer, output on exit and in TTIMER.TXT.
+  - I_ShutdownGraphics registered via I_AtExit (DG_Done on exit).
+
+Version 7 (2026-11-24), only DG_TRANS.C:
+  - -ttimer showed: checksum+packing 540-580 ms/frame, link only 120-190 ms.
+    The T414 shifts for n+2 cycles (sum>>27 per byte = expensive). Now word
+    compare with a copy of the last frame and word-wise -lowres packing,
+    without checksum.
+
+Version 8 (2026-11-24), DG_TRANS.C/.H and I_VIDEO.C:
+  - -tprof: sampling profiler (a high-priority process reads the Iptr
+    address saved by the T414 at 0x80000030), result in TPROF.TXT.
+    Purpose: find out in which Doom functions the computing time goes.
+  - V8a: TPROF.TXT with anchor addresses (main, DG_DrawFrame8, ...);
+    MKSYM.BAT creates NAME.SYM per module (ilist /a /c), because ilist
+    no longer shows function names on DOOM.LKU after linking.
+
+Version 9 (2026-11-25), after evaluating the profiler (TPROF.TXT):
+  - Profile: DG_DrawFrame8 16 %, R_DrawColumn 7 %, FixedMul 7 %, R_DrawSpan 6 %,
+    FixedDiv 5 % of computing time (plus R_InitTextureMapping once when
+    the view size changes, V_DrawPatch for title/status bar).
+  - DG_TRANS.C: block compare with pointers, 8 words per pass.
+  - R_DRAW.C: columns/spans without shift instructions (byte access).
+  - ASMTEST.C: test for lmul/ldiv via __asm (FixedMul/FixedDiv), not yet
+    built into Doom.
+
+Version 10 (2026-11-25), after profile V9 (1.5 frames/s, computing 492 ms):
+  - M_FIXED.C: FixedMul with lmul, FixedDiv with ldiv (__asm), checked
+    beforehand with ASMTEST.C against the C version (0 errors in 20000 values).
+  - V_VIDEO.C/DG_TRANS.C/I_VIDEO.C: changed rows are reported
+    (V_MarkRect, 3D view); block compare only there, everything every 35th frame.
+  - -tprof counts only inside a level without menu.
+
+Version 11 (2026-11-25), freezing during the game:
+  - MKDOOM.BAT: ilink /s (STOP mode instead of HALT): an error stops only
+    the Doom process, not the whole transputer.
+  - DG_TRANS.C: watchdog (error flag, freeze -> TFREEZE.TXT, clean
+    exit; error without freeze -> TWATCH.TXT).
+  - M_FIXED.C: FixedDiv protected against ldiv overflow (a = INT_MIN).
+
+Version 12 (2026-11-26), R_RenderSegLoop (profile V11: 9.5 %):
+  - The machine code showed: short array accesses become prod + move(2 bytes)
+    + xword, since the T414 has no 16-bit load instruction.
+  - floorclip, ceilingclip, openings, negonearray, screenheightarray,
+    clipbot, cliptop, mfloorclip, mceilingclip, maskedtexturecol and the
+    drawseg pointers are now int (R_PLANE, R_SEGS, R_THINGS, R_DEFS.H).
+  - libc analysis (own TCOFF analysis of LIBC.LIB): memcpy 5 %,
+    semaphores 2 %, packet handling ~2.4 %, memset 1.3 %.
+
+Version 13 (2026-11-26):
+  - TWATCH V12: error flag 309x in one frame (an enemy firing:
+    A_PosAttack, P_InterceptVector ...). Cause: checked add/sub on
+    overflow - in HALT mode the transputer froze, STOP mode (V11)
+    lets Doom carry on with the overflowed value.
+  - D_MAIN.C: -nowipe switches off the melt transition.
+  - R_MAIN.C: profiler pauses during R_ExecuteSetViewSize.
+  - R_DRAW.C: R_DrawColumn and R_DrawSpan unrolled 4 times.
+
+Version 14 (2026-11-26):
+  - DG_TRANS.C: frame transfer in its own sender process, in parallel with
+    computing the next frame (double buffer sendbuf, channels
+    ch_start/ch_done, semaphore around server_transaction).
+  - Sound removed: S_SOUND, I_SOUND, I_CDMUS, SOUNDS no longer
+    compiled/linked; NOSOUND.C provides empty functions.
+
+Version 15 (2026-11-26), after -ttimer/-tprof V14 (2.0 frames/s):
+  - DG_TRANS.C: copy only reported (changed) rows into sendbuf
+    instead of 64000 bytes; full copy on full compare (every 35th frame,
+    first frame, -lowres change). -ttimer shows copied rows/frame.
+  - ST_LIB.C/ST_STUFF.C: redraw status numbers only when they change
+    (profile: V_DrawPatch 6.2 % - every number was redrawn in every
+    frame). During the menu + 2 frames after it as before.
+  - R_DRAW.C: R_VideoErase reports the cleared rows (the message line
+    at the top was cleared without V_MarkRect).
+  - Deliberately NOT changed: keyboard polling per call (gives the good
+    game feel since V14).
+
+Version 16 (2026-11-26), after profile V15 (2.1 frames/s):
+  - DG_TRANS.C: send blocks to smsg without memcpy - the 4-byte header
+    is written directly in front of the block in sendbuf/packbuf (buffers
+    with one word of lead space, the 4 bytes are saved/written back).
+    Profile V15: memcpy 5.1 %.
+  - WSINT.C/WSTEST.C (not part of Doom): measuring program - column
+    loop of R_DrawColumn with workspace/code in internal or external RAM.
+    Reason: TWATCH showed Wdesc #801FFD01 (stack in external RAM).
+    Build with MKWS.BAT, start with iserver /sb wstest.btl.
+  - V16a: WSTEST lay entirely in internal RAM (from #80000268), measurement 4
+    aborted (workspace 188 bytes). Now ColLoopE in WSEXT.C behind the
+    filler block WSPAD.C (external), reserve 1024 bytes, measurement 6 checks
+    the small workspace size externally.
+  - V16b: result V16a: 8.59 / 7.18 / 8.59 us/pixel (code internal saves
+    16 %); the library rejects a process with internal workspace (even
+    1020 bytes). New: loop in __asm, switches by itself via gajw to its own
+    workspace (7 words) - ColAsmI/ColAsmE.
+
+Version 17 (2026-11-27), after WSTEST V16b (4860 instead of 8592 ns/pixel):
+  - DRAWINT.C (new): column and span loops in __asm, switch via gajw to
+    their own workspace in internal RAM. The module is the first one in
+    DOOM.LNK after the libraries -> code also in internal RAM
+    (#8000064C..#80000800 free).
+  - R_DRAW.C: R_DrawColumn/R_DrawSpan call DI_Column/DI_Span.
+  - I_VIDEO.C: DI_Setup; -nointram = old C loops (for comparison).
+  - DG_TRANS.C: -ttimer shows the addresses of the loops.
+
+Version 18 (2026-11-27), faster -lowres packing:
+  - DG_TRANS.C: pack format 1 without shift instructions
+    (w0 & 0x00FF00FF) | (w1 & 0xFF00FF00) = pixels a,c,b,d; pack only
+    reported rows, everything on full compare. DGC_MODE reports the format
+    in the 4th byte.
+  - DOOMHOST version 4 required (DOOMVGA.C swaps a,c,b,d back).
+    The new DOOMHOST also runs with old DOOM.BTL, the old DOOMHOST with
+    V18 only without -lowres.
+
+Version 19 (2026-11-27), low detail loops in internal RAM:
+  - DRAWINT.C: DI_ColumnLow (unrolled 3 times) and DI_SpanLow (unrolled
+    2 times) in __asm. DI_Mode copies the low or high detail loops into
+    the same internal RAM area (backup of the high detail code via malloc).
+  - DRAWINT.C: PackFrame in __asm (frame packing word by word).
+  - R_DRAW.C/R_MAIN.C: low detail drawers via di_collow/di_spanlow,
+    R_ExecuteSetViewSize calls DI_Mode.
+  - Result: 3.0 frames/s in low detail.
+
+Version 20 (2026-11-28):
+  - M_FIXED.C: end of FixedMul with ld hi; ld lo; ldc 16; lshr.
+    Checked in the BTL; no measurable gain.
+
+Version 21 (2026-11-28):
+  - R_PLANE.C: -nofloor (as in Doom8088): floors and ceilings in one flat
+    colour per sector (RGB average of the flat -> nearest palette index,
+    cached). More than 10 % faster in scenes with a lot of floor.
+
+Version 22 (2026-11-28):
+  - M_CONFIG.C/M_MISC.C/G_GAME.C: savegames work (current directory,
+    4 KB file buffer).
+  - Together with DOOMHOST version 5: + and - on the German keyboard.
+
+New or rewritten files (patches/):
+  - ASMTEST.C   (test program, not part of Doom)
+  - COMPAT.C
+  - COMPAT.H
+  - DG_TRANS.C
+  - DG_TRANS.H
+  - DRAWINT.C
+  - DRAWINT.H
+  - INTTYPES.H
+  - I_VIDEO.C
+  - NOSOUND.C
+  - STDINT.H
+  - WSEXT.C     (test program, not part of Doom)
+  - WSINT.C     (test program, not part of Doom)
+  - WSPAD.C     (test program, not part of Doom)
+  - WSTEST.C    (test program, not part of Doom)

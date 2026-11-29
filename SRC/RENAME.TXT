@@ -1,0 +1,29 @@
+Umbenennungen auf 8.3 (alter Name -> neuer Name)
+Alle anderen Dateien: gleicher Name in Grossbuchstaben.
+
+i_joystick.c           -> I_JOYSTK.C
+m_controls.c           -> M_CONTRL.C
+w_checksum.c           -> W_CHKSUM.C
+w_file_stdc.c          -> W_FSTDC.C
+doomgeneric.c          -> DOOMGEN.C
+doomfeatures.h         -> DOOMFEAT.H
+doomgeneric.h          -> DOOMGEN.H
+i_joystick.h           -> I_JOYSTK.H
+m_controls.h           -> M_CONTRL.H
+net_client.h           -> NET_CLNT.H
+net_dedicated.h        -> NET_DEDI.H
+net_packet.h           -> NET_PACK.H
+net_query.h            -> NET_QURY.H
+net_server.h           -> NET_SERV.H
+w_checksum.h           -> W_CHKSUM.H
+
+Entfernte System-Header (gibt es beim INMOS-Compiler nicht):
+I_SYSTEM.C: <unistd.h> entfernt
+M_MISC.C: <sys/stat.h> entfernt
+M_MISC.C: <sys/types.h> entfernt
+I_INPUT.C: <fcntl.h> entfernt
+I_VIDEO.C: <stdbool.h> entfernt
+I_VIDEO.C: <fcntl.h> entfernt
+I_VIDEO.C: <sys/types.h> entfernt
+DOOMTYPE.H: <strings.h> entfernt
+DOOMTYPE.H: <stdbool.h> entfernt
