@@ -1,0 +1,41 @@
+DOOMHOST = INMOS iserver 1.42i (source code from D7214) + extensions
+=====================================================================
+
+Taken over unchanged: FILEC.C HOSTC.C SERVERC.C MSDOSC.C INMOS.H PACK.H
+
+Changed:
+  - ISERVER.C: declaration of the new function SpDoom (command 200)
+  - ISERVER.C: command 200 (SP_DOOM) is passed on to DOOMVGA.C
+  - ISERVER.H: program name in messages
+
+New:
+  - WLINK.C   replaces B004LINK.C (timeout in real time, emergency exit)
+  - DOOMVGA.C command 200: VGA mode 13h, palette, frame blocks, keyboard (INT 9)
+
+Version 2:
+  - MKHOST.BAT: -k16384 (16 KB stack). Boot() in ISERVER.C puts 8 KB on the
+    stack; the INMOS makefile therefore links with /F 4000 (16 KB). Without
+    this setting the Watcom default stack overflowed (hang while booting).
+
+Version 3 (DOOM V6, 2026-11-24):
+  - DOOMVGA.C: new command 6 (DGC_MODE) for -lowres. The top n rows
+    (3D view in low detail mode) arrive with only every second pixel and
+    are doubled when written to A000 (PutPacked). Saves up to half of the
+    frame data on the link. The transputer announces the mode before
+    every change; INIT resets it to normal.
+
+Version 4 (DOOM V18, 2026-11-27):
+  - DOOMVGA.C: DGC_MODE has a 4th byte "pack format". Format 1 (from DOOM V18):
+    each 4 bytes a,c,b,d are written as pixel pairs a,b,c,d. This lets the
+    transputer pack -lowres without shift instructions (in profile V15
+    lowres 23 % of the computing time). Format 0 = as before; old DOOM.BTL
+    files send 0 there and run unchanged. Highres is not affected.
+
+Version 5 (DOOM V22, 2026-11-28):
+  - DOOMVGA.C, Translate: Doom enlarges the view (and zooms the map) with
+    "=" - on the US keyboard to the right of the 0. On the German keyboard
+    the accent key is there; the "+" key delivered "]", the keypad "+" a "+"
+    - Doom knows neither. Now: "+" (scancode 1B) and keypad "+" (4E)
+    -> "=", the "-" key next to the full stop (35) -> "-". Shrinking already
+    worked before via "ss/?" (0C) or keypad "-".
+  - Nothing changed in the protocol: runs with every DOOM.BTL.
