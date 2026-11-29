@@ -1,88 +1,60 @@
-================
-= doomgeneric =
-================
+DOOM for the transputer (Hema card, T414, 2 MB) - Version 1, 2026-11-23, state V22 2026-11-29
+==========================================================================================
 
-To port DOOM easly, I made some changes to source code.
-Now, all you need to do is implement the functions in doomgeneric.h to port DOOM to a new system.
-doomgeneric_win.c is a Windows GDI port. It is also a good example for how to port doomgeneric.
+Contents
+  SRC\    Doom (doomgeneric, adapted to INMOS ANSI C D7214)
+          MKDOOM.BAT  compiles everything for the transputer -> DOOM.BTL
+          CHANGES.TXT every change with its reason, RENAME.TXT the 8.3 names
+  HOST\   DOOMHOST.EXE = iserver 1.42i + display/keyboard (Open Watcom)
+          MKHOST.BAT  builds DOOMHOST.EXE, CHANGES.TXT the changes
 
-Original readme
-===============
+Steps
+  1. HOST:  mkhost                      -> DOOMHOST.EXE
+  2. SRC:   seticc, then mkdoom         -> DOOM.BTL (takes a while!)
+  3. Copy DOOM1.WAD (shareware) into the directory of DOOM.BTL
+  4. doomhost /sb doom.btl -iwad doom1.wad
 
-Here it is, at long last.  The DOOM source code is released for your
-non-profit use.  You still need real DOOM data to work with this code.
-If you don't actually own a real copy of one of the DOOMs, you should
-still be able to find them at software stores.
+Extra options (any combination)
+  -lowres   Low detail (like F5 in the game): the T414 renders only every
+            second column, the 3D view goes over the link at half width,
+            DOOMHOST doubles the pixels. Status bar, menu, automap and title
+            stay at full resolution. F5 also toggles it during the game.
+            Recommended: about 2.8-3.0 frames per second.
+  -nofloor  (V21) floors and ceilings in one flat colour per sector (as in
+            Doom8088). More than 10% faster in scenes with a lot of floor.
+  -ttimer   Timing on the transputer. When quitting via the menu
+            (Esc, Quit Game, Y) it shows per frame: T414 rendering, link,
+            packing, waiting - also written to TTIMER.TXT. No output with
+            Ctrl+Alt+Q (DOOMHOST is terminated hard).
+  -nowipe   (V13) no melt transition on level change: saves a few seconds
+            per transition on the T414.
+  -tprof    Profiler, result in TPROF.TXT (counts only inside a level)
+  Example: doomhost /sb doom.btl -iwad doom1.wad -lowres -nofloor
+  Example: doomhost /sb doom.btl -iwad doom1.wad -lowres -ttimer -tprof
 
-Many thanks to Bernd Kreimeier for taking the time to clean up the
-project and make sure that it actually works.  Projects tends to rot if
-you leave it alone for a few years, and it takes effort for someone to
-deal with it again.
+Keys
+  Arrows walk/turn, Ctrl fire, Space use, Alt+arrow strafe,
+  , and . strafe, Shift run, Esc menu, Enter select,
+  1-7 weapons, + and - change the screen size (V22, also on the keypad).
+  German layout: Y and Z as labelled, + and - on the main keyboard work.
+  EMERGENCY EXIT: Ctrl+Alt+Q (restores text mode and keyboard)
 
-The bad news:  this code only compiles and runs on linux.  We couldn't
-release the dos code because of a copyrighted sound library we used
-(wow, was that a mistake -- I write my own sound code now), and I
-honestly don't even know what happened to the port that microsoft did
-to windows.
+Speed-ups up to V22 (details in SRC\CHANGES.TXT)
+  - V18: only changed rows of a frame are sent over the link
+  - V19: column and span drawers for low detail in assembler, copied into
+         the 2 KB on-chip RAM at run time; frame packing in assembler
+  - V20: FixedMul shortened (ldc 16; lshr) - no measurable gain
+  - V21: -nofloor
+  - V22: savegames work (stored in the current directory); + key fixed
 
-Still, the code is quite portable, and it should be straightforward to
-bring it up on just about any platform.
-
-I wrote this code a long, long time ago, and there are plenty of things
-that seem downright silly in retrospect (using polar coordinates for
-clipping comes to mind), but overall it should still be a usefull base
-to experiment and build on.
-
-The basic rendering concept -- horizontal and vertical lines of constant
-Z with fixed light shading per band was dead-on, but the implementation
-could be improved dramatically from the original code if it were
-revisited.  The way the rendering proceded from walls to floors to
-sprites could be collapsed into a single front-to-back walk of the bsp
-tree to collect information, then draw all the contents of a subsector
-on the way back up the tree.  It requires treating floors and ceilings
-as polygons, rather than just the gaps between walls, and it requires
-clipping sprite billboards into subsector fragments, but it would be
-The Right Thing.
-
-The movement and line of sight checking against the lines is one of the
-bigger misses that I look back on.  It is messy code that had some
-failure cases, and there was a vastly simpler (and faster) solution
-sitting in front of my face.  I used the BSP tree for rendering things,
-but I didn't realize at the time that it could also be used for
-environment testing.  Replacing the line of sight test with a bsp line
-clip would be pretty easy.  Sweeping volumes for movement gets a bit
-tougher, and touches on many of the challenges faced in quake / quake2
-with edge bevels on polyhedrons.
-
-Some project ideas:
-
-Port it to your favorite operating system.
-
-Add some rendering features -- transparency, look up / down, slopes,
-etc.
-
-Add some game features -- weapons, jumping, ducking, flying, etc.
-
-Create a packet server based internet game.
-
-Create a client / server based internet game.
-
-Do a 3D accelerated version.  On modern hardware (fast pentium + 3DFX)
-you probably wouldn't even need to be clever -- you could just draw the
-entire level and get reasonable speed.  With a touch of effort, it should
-easily lock at 60 fps (well, there are some issues with DOOM's 35 hz
-timebase...).  The biggest issues would probably be the non-power of two
-texture sizes and the walls composed of multiple textures.
-
-
-I don't have a real good guess at how many people are going to be
-playing with this, but if significant projects are undertaken, it would
-be cool to see a level of community cooperation.  I know that most early
-projects are going to be rough hacks done in isolation, but I would be
-very pleased to see a coordinated 'net release of an improved, backwards
-compatable version of DOOM on multiple platforms next year.
-
-Have fun.
-
-John Carmack
-12-23-97
+Notes
+  - The normal iserver (ISVRB04) cannot display DOOM.BTL: Doom sends
+    frames and keys with its own command (200), which only DOOMHOST
+    knows. With ISVRB04, Doom stops with a message.
+  - Zone memory is chosen as large as possible automatically
+    (message "zone memory ..."). Set it with -mb NUMBER in KiB.
+  - Savegames (DOOMSAV0.DSG ...) are written to the current directory.
+  - After power-on, run a transputer program once (e.g. DOOM) before
+    relying on the error signal of the card: the T414's own error flag
+    masks it until then.
+  - Expectation: a slide show, about 3 frames per second in low detail.
