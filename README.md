@@ -2,7 +2,7 @@
 
 # doomgeneric for the INMOS T414 transputer
 
-DOOM running on a 1980s **INMOS T414 transputer** at 15 MHz. The board is a Hema ISA card, B004-compatible, with 2 MB DRAM, in an MS-DOS PC.
+DOOM running on a 1980s **INMOS T414 transputer** at 15 MHz. The board is a Hema ISA card, INMOS B004-compatible, with 2 MB DRAM, in an MS-DOS PC.
 The transputer runs the whole game. The PC only shows the frames on VGA and passes on the keyboard.
 
 Based on [ozkl/doomgeneric](https://github.com/ozkl/doomgeneric).
@@ -10,7 +10,7 @@ Based on [ozkl/doomgeneric](https://github.com/ozkl/doomgeneric).
 ## How it works
 
 ```
- PC (MS-DOS)                         Hema card
+ PC (MS-DOS)                         Transputer card
 +-------------+   link, 150h   +-----------------------+
 | DOOMHOST    | <------------> | T414 @ 15 MHz         |
 | VGA, keys   |   frames/keys  | DOOM (doomgeneric)    |
@@ -45,10 +45,6 @@ When no single line was left to replace, the only way forward was to draw less:
 
 It is playable, slowly and with patience. And it runs on a chip from 1985 that was a native 32-bit CPU.
 
-## DOS-specific fixes
-
-- Savegames are stored in the current directory (`./.savegame/` is not a valid DOS name).
-- The German keyboard layout maps `+`/`-` correctly, for resizing the screen.
 
 ## Running
 
