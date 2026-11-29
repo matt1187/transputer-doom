@@ -1,4 +1,4 @@
-![pictures](https://github.com/matt1187/transputer-doom/blob/master/DOOMTP.PNG)
+![DOOM on the T414 transputer](DOOMTP.PNG)
 
 # doomgeneric for the INMOS T414 transputer
 
@@ -43,7 +43,7 @@ When no single line was left to replace, the only way forward was to draw less:
 | Low detail | 2.8–3.0 fps |
 | Low detail + `-nofloor` | > 10 % faster in floor-heavy scenes |
 
-It is with patient playable, slowly. And it runs on a chip from 1985.
+It is playable, slowly and with patience. And it runs on a chip from 1985 that was a native 32-bit CPU.
 
 ## DOS-specific fixes
 
@@ -53,18 +53,22 @@ It is with patient playable, slowly. And it runs on a chip from 1985.
 ## Running
 
 1. Put `DOOM1.WAD` (or another IWAD) next to `DOOMHOST.EXE`.
-2. Start `DOOMHOST`. It resets the card, boots the transputer and starts the game.
-3. Optional: add `-nofloor` for the flat-floor mode.
+2. Start `DOOMHOST /sb doom.btl -iwad doom1.wad`. It resets the card, boots the transputer and starts the game.
+3. Optional: add `-lowres` for low detail mode (recommended).
+4. Optional: add `-nofloor` for the flat-floor mode.
 
-## Making
-- /host folder is for doomhost.exe , openwatcom 1.9
-- /src folder is for doom.btl (transputer), INMOS c toolset D7214C
-- /tools folder  -> INMOS c toolsset D7214C ansi  c89 compilier.
-- /releases -> here is file to executable.
+Note: more transputers would not help. `DOOM.BTL` runs on a single CPU only.
+
+## Building
+
+- `/host`: source of `DOOMHOST.EXE`, built with Open Watcom 1.9
+- `/src`: source of `DOOM.BTL` (transputer), built with the INMOS C toolset D7214C
+- `/tools`: the INMOS C toolset D7214C (ANSI C89 compiler)
+- Releases: ready-to-run files
 
 ## Credits
 
 - id Software for DOOM (GPL)
 - [ozkl/doomgeneric](https://github.com/ozkl/doomgeneric) for the portable base
 - INMOS for a beautiful and very strange CPU
-- claude
+- Claude (Anthropic) for help with the port
