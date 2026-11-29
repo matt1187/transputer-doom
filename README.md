@@ -63,7 +63,8 @@ Note: more transputers would not help. `DOOM.BTL` runs on a single CPU only.
 
 - `/host`: source of `DOOMHOST.EXE`, built with Open Watcom 1.9
 - `/src`: source of `DOOM.BTL` (transputer), built with the INMOS C toolset D7214C
-- `/tools`: the INMOS C toolset D7214C (ANSI C89 compiler)
+- `/tools`: "repair-file" for the INMOS C toolset D7214C (ANSI C89 compiler)  
+- Toolset image -> https://sites.google.com/site/transputeremulator/Home/inmos-c-toolset
 - Releases: ready-to-run files
 
 ## Credits
