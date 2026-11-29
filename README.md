@@ -50,8 +50,9 @@ It is playable, slowly and with patience. And it runs on a chip from 1985 that w
 
 1. Put `DOOM1.WAD` (or another IWAD) next to `DOOMHOST.EXE`.
 2. Start `DOOMHOST /sb doom.btl -iwad doom1.wad`. It resets the card, boots the transputer and starts the game.
-3. Optional: add `-lowres` for low detail mode (recommended).
+3. Optional: add `-lowres` for low detail mode.
 4. Optional: add `-nofloor` for the flat-floor mode.
+5. Recommed: press twice "-" for smaller screen.
 
 Note: more transputers would not help. `DOOM.BTL` runs on a single CPU only.
 
