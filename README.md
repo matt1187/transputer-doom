@@ -57,10 +57,10 @@ It is with patient playable, slowly. And it runs on a chip from 1985.
 3. Optional: add `-nofloor` for the flat-floor mode.
 
 ## Making
- /host folder is for doomhost.exe , openwatcom 1.9
- /src folder is for doom.btl (transputer), INMOS c toolset D7214C
- /tools folder  -> INMOS c toolsset D7214C ansi  c89 compilier.
- /releases -> here is file to executable.
+- /host folder is for doomhost.exe , openwatcom 1.9
+- /src folder is for doom.btl (transputer), INMOS c toolset D7214C
+- /tools folder  -> INMOS c toolsset D7214C ansi  c89 compilier.
+- /releases -> here is file to executable.
 
 ## Credits
 
