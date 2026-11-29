@@ -1,3 +1,5 @@
+![pictures](https://github.com/matt1187/transputer-doom/blob/master/DOOMTP.PNG)
+
 # doomgeneric for the INMOS T414 transputer
 
 DOOM running on a 1980s **INMOS T414 transputer** at 15 MHz. The board is a Hema ISA card, B004-compatible, with 2 MB DRAM, in an MS-DOS PC.
@@ -41,7 +43,7 @@ When no single line was left to replace, the only way forward was to draw less:
 | Low detail | 2.8–3.0 fps |
 | Low detail + `-nofloor` | > 10 % faster in floor-heavy scenes |
 
-It is playable, slowly. And it runs on a chip from 1985.
+It is with patient playable, slowly. And it runs on a chip from 1985.
 
 ## DOS-specific fixes
 
@@ -54,8 +56,15 @@ It is playable, slowly. And it runs on a chip from 1985.
 2. Start `DOOMHOST`. It resets the card, boots the transputer and starts the game.
 3. Optional: add `-nofloor` for the flat-floor mode.
 
+## Making
+ /host folder is for doomhost.exe , openwatcom 1.9
+ /src folder is for doom.btl (transputer), INMOS c toolset D7214C
+ /tools folder  -> INMOS c toolsset D7214C ansi  c89 compilier.
+ /releases -> here is file to executable.
+
 ## Credits
 
 - id Software for DOOM (GPL)
 - [ozkl/doomgeneric](https://github.com/ozkl/doomgeneric) for the portable base
 - INMOS for a beautiful and very strange CPU
+- claude
