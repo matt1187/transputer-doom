@@ -57,7 +57,7 @@ It is playable, slowly and with patience. And it runs on a chip from 1985 that w
 Note: more transputers would not help. `DOOM.BTL` runs on a single CPU only.
 
 ## Building
-
+- `/doomgeneric`: original source as base for porting
 - `/host`: source of `DOOMHOST.EXE`, built with Open Watcom 1.9
 - `/src`: source of `DOOM.BTL` (transputer), built with the INMOS C toolset D7214C
 - `/tools`: "repair-file" for the INMOS C toolset D7214C (ANSI C89 compiler)  
